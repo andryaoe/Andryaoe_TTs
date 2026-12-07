@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Andryaoe TTs — create expressive AI voices from your words with Gemini Text-to-Speech." />
+  <title>Andryaoe TTs — AI Voice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Andryaoe TTs home">
+        <span class="brand-mark" id="brandVisualizer" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">ANDRYAOE <b>TTs</b></span>
+          <span class="brand-caption">AI VOICE CREATION STUDIO</span>
+        </span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="studio-status"><span class="status-light"></span><span data-i18n="studioReady">Studio ready</span></div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="apiToggleBtn" class="api-pill">
+          <span class="api-pill-icon">⌘</span>
+          <span id="keyStatus">Set API Key</span>
+          <span class="api-pill-chevron">⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">YOUR VOICE. YOUR STORY.</span></div>
+          <h1 data-i18n="heroTitle">Give your words<br /><span>a voice.</span></h1>
+          <p data-i18n="heroDescription">Turn your script into expressive AI speech. Shape the voice, set the mood, and bring every line to life.</p>
+          <div class="hero-foot">
+            <span class="hero-chip"><span class="chip-dot"></span> Gemini Text-to-Speech</span>
+            <span class="hero-note" data-i18n="heroNote">No account on this studio required</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-a"></div>
+          <div class="art-orbit orbit-b"></div>
+          <div class="art-core"><span class="core-icon">♫</span></div>
+          <div class="art-wave wave-one"></div>
+          <div class="art-wave wave-two"></div>
+          <div class="art-wave wave-three"></div>
+          <span class="art-label label-top">VOICE / 001</span>
+          <span class="art-label label-bottom">SOUND IN MOTION</span>
+        </div>
+      </section>
+
+      <section id="apiDrawer" class="api-drawer panel hidden" aria-label="API key configuration">
+        <div class="panel-heading api-heading">
+          <div class="heading-icon purple-icon">⌘</div>
+          <div class="heading-copy">
+            <h2 data-i18n="drawerTitle">Gemini API configuration</h2>
+            <p data-i18n="drawerDescription">Your key stays in this browser and is sent to Google when you generate audio. It is not sent to an Andryaoe server.</p>
+          </div>
+          <button type="button" id="closeApiBtn" class="icon-button" aria-label="Close API settings">×</button>
+        </div>
+        <div class="api-form">
+          <div class="api-input-wrap">
+            <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key..." autocomplete="off" spellcheck="false" />
+            <button type="button" id="toggleKeyBtn" class="reveal-btn" title="Show or hide API key" aria-label="Show or hide API key">Show</button>
+          </div>
+          <label class="remember-option">
+            <input type="checkbox" id="rememberKeyCheck" checked />
+            <span data-i18n="rememberKey">Remember on this device</span>
+          </label>
+          <div class="api-actions">
+            <button type="button" id="saveKeyBtn" class="button button-primary" data-i18n="saveKeyBtn">Save key</button>
+            <button type="button" id="clearKeyBtn" class="button button-subtle-danger" data-i18n="clearKeyBtn">Remove key</button>
+          </div>
+        </div>
+        <p class="security-note"><span>ⓘ</span><span data-i18n="securityNote">Only use your own key. Avoid saving it on shared devices. Restrict the key in Google AI Studio where available.</span></p>
+      </section>
+
+      <div class="workspace">
+        <aside class="panel voice-panel">
+          <div class="section-heading">
+            <div class="step-label">01 <span></span></div>
+            <div>
+              <h2 data-i18n="mixerTitle">Voice character</h2>
+              <p data-i18n="mixerSub">Build the sound and personality of your voice.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="modelSelect" data-i18n="modelLabel">AI ENGINE</label>
+            <select id="modelSelect">
+              <option value="gemini-3.8-flash-tts" data-i18n="modelOpt1">Gemini 3.8 Flash TTS — Expressive & detailed</option>
+              <option value="gemini-3.8-flash-lite-tts" data-i18n="modelOpt2">Gemini 3.8 Flash-Lite — Fast & lightweight</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="voiceSelect" data-i18n="voiceLabel">BASE VOICE</label>
+            <select id="voiceSelect">
+              <optgroup label="🎙 Male voices" id="optMale">
+                <option value="Fenrir" data-i18n="vFenrir">Fenrir — Deep, bold & masculine</option>
+                <option value="Charon" data-i18n="vCharon">Charon — Deep, calm & cinematic</option>
+                <option value="Orus" data-i18n="vOrus">Orus — Authoritative & steady</option>
+                <option value="Puck" data-i18n="vPuck">Puck — Energetic, youthful & casual</option>
+                <option value="Alnilam" data-i18n="vAlnilam">Alnilam — Strong & narrator-like</option>
+              </optgroup>
+              <optgroup label="🎙 Female voices" id="optFemale">
+                <option value="Kore" data-i18n="vKore">Kore — Clear, firm & professional</option>
+                <option value="Aoede" data-i18n="vAoede">Aoede — Warm, gentle & emotional</option>
+                <option value="Leda" data-i18n="vLeda">Leda — Young, cheerful & bright</option>
+                <option value="Callirrhoe" data-i18n="vCallirrhoe">Callirrhoe — Friendly & natural</option>
+                <option value="Despina" data-i18n="vDespina">Despina — Smooth & expressive</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label data-i18n="presetLabel">ARTISTIC PRESETS</label>
+              <span class="micro-label" data-i18n="quickPick">QUICK PICK</span>
+            </div>
+            <div class="preset-grid" id="presetGroup">
+              <button type="button" class="preset-btn active" data-preset="raspyMale" data-voice="Fenrir"><span class="preset-symbol">◖</span><span class="preset-name" data-i18n="pRaspyMale">Deep raspy male</span></button>
+              <button type="button" class="preset-btn" data-preset="oldMan" data-voice="Charon"><span class="preset-symbol">⌁</span><span class="preset-name" data-i18n="pOldMan">Wise elder</span></button>
+              <button type="button" class="preset-btn" data-preset="oldWoman" data-voice="Aoede"><span class="preset-symbol">❋</span><span class="preset-name" data-i18n="pOldWoman">Gentle grandmother</span></button>
+              <button type="button" class="preset-btn" data-preset="elegantWoman" data-voice="Callirrhoe"><span class="preset-symbol">✧</span><span class="preset-name" data-i18n="pElegantWoman">Elegant woman</span></button>
+              <button type="button" class="preset-btn" data-preset="newsAnchor" data-voice="Orus"><span class="preset-symbol">▤</span><span class="preset-name" data-i18n="pNewsAnchor">News anchor</span></button>
+              <button type="button" class="preset-btn" data-preset="horror" data-voice="Charon"><span class="preset-symbol">◌</span><span class="preset-name" data-i18n="pHorror">Horror whisper</span></button>
+              <button type="button" class="preset-btn" data-preset="trailer" data-voice="Alnilam"><span class="preset-symbol">▶</span><span class="preset-name" data-i18n="pTrailer">Epic trailer</span></button>
+              <button type="button" class="preset-btn" data-preset="bedtime" data-voice="Despina"><span class="preset-symbol">☾</span><span class="preset-name" data-i18n="pBedtime">Bedtime story</span></button>
+            </div>
+          </div>
+
+          <div class="field style-field">
+            <div class="field-label-row">
+              <label for="styleInput" data-i18n="styleLabel">VOICE DIRECTOR PROMPT</label>
+              <span class="micro-label">CUSTOM</span>
+            </div>
+            <textarea id="styleInput" rows="4" placeholder="Describe the voice texture, age, emotion, pace, or atmosphere...">suara pria dewasa yang berat, serak basah, tenang, dan berwibawa</textarea>
+            <p class="field-hint" data-i18n="styleHint">Describe the tone and delivery. Leave empty for a neutral voice.</p>
+          </div>
+        </aside>
+
+        <div class="stage-column">
+          <section class="panel script-panel">
+            <div class="section-heading">
+              <div class="step-label">02 <span></span></div>
+              <div>
+                <h2 data-i18n="scriptTitle">Script booth</h2>
+                <p data-i18n="scriptSub">Every great voice starts with a good story.</p>
+              </div>
+            </div>
+
+            <div class="script-toolbar">
+              <span class="toolbar-title" data-i18n="toolbarLabel">ADD DELIVERY CUES</span>
+              <div class="tag-chips">
+                <button type="button" class="tag-btn" data-tag=" <sigh> " data-i18n="tagSigh">+ Sigh</button>
+                <button type="button" class="tag-btn" data-tag=" <laugh> " data-i18n="tagLaugh">+ Laugh</button>
+              </div>
+            </div>
+            <textarea id="textInput" class="script-input" rows="9" placeholder="Write your script here...">Selamat malam semuanya. Duduklah sebentar, ada kisah lama yang belum pernah aku ceritakan kepada siapa pun.</textarea>
+            <div class="script-meta">
+              <span id="charCount" class="char-count">0 karakter</span>
+              <span class="field-hint" data-i18n="scriptHint">Punctuation helps create natural pauses.</span>
+            </div>
+
+            <button type="button" id="generateBtn" class="button button-generate">
+              <span class="generate-star">✦</span><span class="btn-text" data-i18n="generateBtn">Generate voice audio</span><span class="generate-arrow">↗</span>
+            </button>
+            <div id="statusBox" class="status hidden" role="status" aria-live="polite"></div>
+          </section>
+
+          <section id="resultSection" class="panel result-panel hidden">
+            <div class="result-topline">
+              <div class="section-heading compact-heading">
+                <div class="result-icon">♫</div>
+                <div>
+                  <span class="micro-label result-kicker" data-i18n="masterOutput">MASTER OUTPUT</span>
+                  <h2 data-i18n="resultTitle">Your voice is ready</h2>
+                </div>
+              </div>
+              <div class="eq-visualizer" id="eqVisualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <audio id="audioPlayer" controls></audio>
+            <div class="result-bottom">
+              <span class="result-format"><span class="format-dot"></span> WAV AUDIO</span>
+              <a id="downloadLink" class="button button-download" download="andryaoe-tts.wav" data-i18n="downloadBtn">↓ Download WAV</a>
+            </div>
+          </section>
+
+          <section id="historySection" class="panel history-panel hidden">
+            <div class="history-heading">
+              <div class="section-heading compact-heading">
+                <div class="history-icon">↺</div>
+                <div><h2 data-i18n="historyTitle">Recent takes</h2><p data-i18n="historyLimit">Up to 5 takes in this session</p></div>
+              </div>
+              <span class="micro-label">SESSION</span>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">ANDRYAOE <b>TTs</b></div>
+      <span data-i18n="footerText">Powered by Gemini TTS · Runs in your browser</span>
+      <span class="footer-right">CREATE SOMETHING THAT SPEAKS.</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
