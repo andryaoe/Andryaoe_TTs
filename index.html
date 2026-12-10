@@ -49,7 +49,7 @@
           <h1 data-i18n="heroTitle">Give your words<br /><span>a voice.</span></h1>
           <p data-i18n="heroDescription">Turn your script into expressive AI speech. Shape the voice, set the mood, and bring every line to life.</p>
           <div class="hero-foot">
-            <span class="hero-chip"><span class="chip-dot"></span> Gemini Text-to-Speech</span>
+            <span class="hero-chip"><span class="chip-dot"></span> Gemini Text-to-Speech · 30 Voices</span>
             <span class="hero-note" data-i18n="heroNote">No account on this studio required</span>
           </div>
         </div>
@@ -70,7 +70,7 @@
           <div class="heading-icon purple-icon">⌘</div>
           <div class="heading-copy">
             <h2 data-i18n="drawerTitle">Gemini API configuration</h2>
-            <p data-i18n="drawerDescription">Your key stays in this browser and is sent to Google when you generate audio. It is not sent to an Andryaoe server.</p>
+            <p data-i18n="drawerDescription">Your key stays in this browser and is sent via header to Google when you generate audio. It is not sent to an Andryaoe server.</p>
           </div>
           <button type="button" id="closeApiBtn" class="icon-button" aria-label="Close API settings">×</button>
         </div>
@@ -84,10 +84,12 @@
             <span data-i18n="rememberKey">Remember on this device</span>
           </label>
           <div class="api-actions">
+            <button type="button" id="testKeyBtn" class="button button-secondary" data-i18n="testKeyBtn">Test key</button>
             <button type="button" id="saveKeyBtn" class="button button-primary" data-i18n="saveKeyBtn">Save key</button>
             <button type="button" id="clearKeyBtn" class="button button-subtle-danger" data-i18n="clearKeyBtn">Remove key</button>
           </div>
         </div>
+        <div id="apiTestStatus" class="api-test-status hidden"></div>
         <p class="security-note"><span>ⓘ</span><span data-i18n="securityNote">Only use your own key. Avoid saving it on shared devices. Restrict the key in Google AI Studio where available.</span></p>
       </section>
 
@@ -101,32 +103,47 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="modelSelect" data-i18n="modelLabel">AI ENGINE</label>
-            <select id="modelSelect">
-              <option value="gemini-3.8-flash-tts" data-i18n="modelOpt1">Gemini 3.8 Flash TTS — Expressive & detailed</option>
-              <option value="gemini-3.8-flash-lite-tts" data-i18n="modelOpt2">Gemini 3.8 Flash-Lite — Fast & lightweight</option>
-            </select>
+          <div class="field-row-2">
+            <div class="field">
+              <label for="modelSelect" data-i18n="modelLabel">AI ENGINE</label>
+              <div class="select-wrap">
+                <select id="modelSelect">
+                  <option value="gemini-3.8-flash-tts" data-i18n="modelOpt1">Gemini 3.8 Flash TTS — Expressive</option>
+                  <option value="gemini-3.8-flash-lite-tts" data-i18n="modelOpt2">Gemini 3.8 Flash-Lite — Fast</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="langCodeSelect" data-i18n="langCodeLabel">LANGUAGE / ACCENT</label>
+              <div class="select-wrap">
+                <select id="langCodeSelect">
+                  <option value="auto" data-i18n="langAuto">Auto-detect</option>
+                  <option value="id-ID">Indonesia (id-ID)</option>
+                  <option value="en-US">English US (en-US)</option>
+                  <option value="en-GB">English UK (en-GB)</option>
+                  <option value="ja-JP">日本語 (ja-JP)</option>
+                  <option value="ko-KR">한국어 (ko-KR)</option>
+                  <option value="ar-XA">العربية (ar-XA)</option>
+                  <option value="es-ES">Español (es-ES)</option>
+                  <option value="fr-FR">Français (fr-FR)</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <div class="field">
-            <label for="voiceSelect" data-i18n="voiceLabel">BASE VOICE</label>
-            <select id="voiceSelect">
-              <optgroup label="🎙 Male voices" id="optMale">
-                <option value="Fenrir" data-i18n="vFenrir">Fenrir — Deep, bold & masculine</option>
-                <option value="Charon" data-i18n="vCharon">Charon — Deep, calm & cinematic</option>
-                <option value="Orus" data-i18n="vOrus">Orus — Authoritative & steady</option>
-                <option value="Puck" data-i18n="vPuck">Puck — Energetic, youthful & casual</option>
-                <option value="Alnilam" data-i18n="vAlnilam">Alnilam — Strong & narrator-like</option>
-              </optgroup>
-              <optgroup label="🎙 Female voices" id="optFemale">
-                <option value="Kore" data-i18n="vKore">Kore — Clear, firm & professional</option>
-                <option value="Aoede" data-i18n="vAoede">Aoede — Warm, gentle & emotional</option>
-                <option value="Leda" data-i18n="vLeda">Leda — Young, cheerful & bright</option>
-                <option value="Callirrhoe" data-i18n="vCallirrhoe">Callirrhoe — Friendly & natural</option>
-                <option value="Despina" data-i18n="vDespina">Despina — Smooth & expressive</option>
-              </optgroup>
-            </select>
+            <div class="field-label-row">
+              <label for="voiceSelect" data-i18n="voiceLabel">BASE VOICE (30)</label>
+              <div class="voice-filter-pills" id="voiceFilterGroup">
+                <button type="button" class="filter-pill active" data-gender="all" data-i18n="filterAll">All</button>
+                <button type="button" class="filter-pill" data-gender="male" data-i18n="filterMale">Male</button>
+                <button type="button" class="filter-pill" data-gender="female" data-i18n="filterFemale">Female</button>
+              </div>
+            </div>
+            <div class="select-wrap">
+              <select id="voiceSelect"></select>
+            </div>
           </div>
 
           <div class="field">
@@ -135,21 +152,21 @@
               <span class="micro-label" data-i18n="quickPick">QUICK PICK</span>
             </div>
             <div class="preset-grid" id="presetGroup">
-              <button type="button" class="preset-btn active" data-preset="raspyMale" data-voice="Fenrir"><span class="preset-symbol">◖</span><span class="preset-name" data-i18n="pRaspyMale">Deep raspy male</span></button>
+              <button type="button" class="preset-btn active" data-preset="raspyMale" data-voice="Algenib"><span class="preset-symbol">◖</span><span class="preset-name" data-i18n="pRaspyMale">Deep raspy male</span></button>
               <button type="button" class="preset-btn" data-preset="oldMan" data-voice="Charon"><span class="preset-symbol">⌁</span><span class="preset-name" data-i18n="pOldMan">Wise elder</span></button>
-              <button type="button" class="preset-btn" data-preset="oldWoman" data-voice="Aoede"><span class="preset-symbol">❋</span><span class="preset-name" data-i18n="pOldWoman">Gentle grandmother</span></button>
+              <button type="button" class="preset-btn" data-preset="oldWoman" data-voice="Gacrux"><span class="preset-symbol">❋</span><span class="preset-name" data-i18n="pOldWoman">Gentle grandmother</span></button>
               <button type="button" class="preset-btn" data-preset="elegantWoman" data-voice="Callirrhoe"><span class="preset-symbol">✧</span><span class="preset-name" data-i18n="pElegantWoman">Elegant woman</span></button>
               <button type="button" class="preset-btn" data-preset="newsAnchor" data-voice="Orus"><span class="preset-symbol">▤</span><span class="preset-name" data-i18n="pNewsAnchor">News anchor</span></button>
-              <button type="button" class="preset-btn" data-preset="horror" data-voice="Charon"><span class="preset-symbol">◌</span><span class="preset-name" data-i18n="pHorror">Horror whisper</span></button>
+              <button type="button" class="preset-btn" data-preset="horror" data-voice="Enceladus"><span class="preset-symbol">◌</span><span class="preset-name" data-i18n="pHorror">Horror whisper</span></button>
               <button type="button" class="preset-btn" data-preset="trailer" data-voice="Alnilam"><span class="preset-symbol">▶</span><span class="preset-name" data-i18n="pTrailer">Epic trailer</span></button>
-              <button type="button" class="preset-btn" data-preset="bedtime" data-voice="Despina"><span class="preset-symbol">☾</span><span class="preset-name" data-i18n="pBedtime">Bedtime story</span></button>
+              <button type="button" class="preset-btn" data-preset="bedtime" data-voice="Sulafat"><span class="preset-symbol">☾</span><span class="preset-name" data-i18n="pBedtime">Bedtime story</span></button>
             </div>
           </div>
 
           <div class="field style-field">
             <div class="field-label-row">
               <label for="styleInput" data-i18n="styleLabel">VOICE DIRECTOR PROMPT</label>
-              <span class="micro-label">CUSTOM</span>
+              <button type="button" id="clearStyleBtn" class="micro-action-btn" data-i18n="clearStyleBtn">Clear</button>
             </div>
             <textarea id="styleInput" rows="4" placeholder="Describe the voice texture, age, emotion, pace, or atmosphere...">suara pria dewasa yang berat, serak basah, tenang, dan berwibawa</textarea>
             <p class="field-hint" data-i18n="styleHint">Describe the tone and delivery. Leave empty for a neutral voice.</p>
@@ -169,14 +186,25 @@
             <div class="script-toolbar">
               <span class="toolbar-title" data-i18n="toolbarLabel">ADD DELIVERY CUES</span>
               <div class="tag-chips">
+                <button type="button" class="tag-btn" data-tag=" <short pause> " data-i18n="tagShortPause">+ Short pause</button>
+                <button type="button" class="tag-btn" data-tag=" <long pause> " data-i18n="tagLongPause">+ Long pause</button>
                 <button type="button" class="tag-btn" data-tag=" <sigh> " data-i18n="tagSigh">+ Sigh</button>
                 <button type="button" class="tag-btn" data-tag=" <laugh> " data-i18n="tagLaugh">+ Laugh</button>
+                <button type="button" class="tag-btn" data-tag=" <chuckle> " data-i18n="tagChuckle">+ Chuckle</button>
+                <button type="button" class="tag-btn" data-tag=" <gasp> " data-i18n="tagGasp">+ Gasp</button>
+                <button type="button" class="tag-btn" data-tag=" <breath> " data-i18n="tagBreath">+ Breath</button>
               </div>
             </div>
             <textarea id="textInput" class="script-input" rows="9" placeholder="Write your script here...">Selamat malam semuanya. Duduklah sebentar, ada kisah lama yang belum pernah aku ceritakan kepada siapa pun.</textarea>
             <div class="script-meta">
-              <span id="charCount" class="char-count">0 karakter</span>
-              <span class="field-hint" data-i18n="scriptHint">Punctuation helps create natural pauses.</span>
+              <div class="meta-stats">
+                <span id="charCount" class="char-count">0 karakter</span>
+                <span class="meta-sep">·</span>
+                <span id="wordCount" class="char-count">0 kata</span>
+                <span class="meta-sep">·</span>
+                <span id="estDuration" class="est-duration">~0s</span>
+              </div>
+              <span class="field-hint" data-i18n="scriptHint">Shortcut: Ctrl/Cmd + Enter to generate</span>
             </div>
 
             <button type="button" id="generateBtn" class="button button-generate">
